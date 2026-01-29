@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eva - متجر العناية والمكياج العراقي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #f8a5c2;
+            --secondary-color: #c44569;
+            --accent-color: #786fa6;
+            --light-color: #fff5f9;
+            --neutral-color: #f7d794;
+            --text-color: #574b90;
+            --shadow: 0 5px 15px rgba(120, 111, 166, 0.1);
+            --admin-color: #2d4059;
+            --success-color: #4CAF50;
+            --error-color: #f44336;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        /* زر التخطي (لشاشة الدخول) */
+        .skip-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: white;
+            color: var(--secondary-color);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            z-index: 10001;
+            box-shadow: 0 3px 10px rgba(196, 69, 105, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .skip-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* زر الإدارة */
+        .admin-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--admin-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(45, 64, 89, 0.3);
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .admin-toggle.visible {
+            display: flex;
+        }
+        
+        .admin-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .logo-text h1 {
+            font-size: 2rem;
+            font-family: 'Scheherazade New', serif;
+            letter-spacing: 1px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .instagram-link {
+            background-color: white;
+            color: var(--secondary-color);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(196, 69, 105, 0.2);
+        }
+        
+        .instagram-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(rgba(248, 165, 194, 0.1), rgba(120, 111, 166, 0.1)), 
+                        url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 4rem 5%;
+            text-align: center;
+            color: var(--text-color);
+            border-bottom: 3px solid var(--neutral-color);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+            font-family: 'Scheherazade New', serif;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        
+        /* قسم المنتجات */
+        .products-section {
+            padding: 3rem 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+            position: relative;
+            font-family: 'Scheherazade New', serif;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+        
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(248, 165, 194, 0.2);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(120, 111, 166, 0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--neutral-color);
+            color: var(--text-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+        
+        .product-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--light-color);
+        }
+        
+        .product-info {
+            padding: 1.8rem;
+        }
+        
+        .product-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.7rem;
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .product-price {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-price span {
+            font-size: 1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .order-btn {
+            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .order-btn:hover {
+            background: linear-gradient(to left, var(--secondary-color), var(--accent-color));
+            letter-spacing: 1px;
+        }
+        
+        /* الفوتر */
+        footer {
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-icons a:hover {
+            background-color: white;
+            color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1.5rem;
+            width: 100%;
+        }
+        
+        /* رسالة التأكيد */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            color: white;
+            padding: 1.2rem 1.8rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            display: none;
+            animation: slideIn 0.5s ease;
+            max-width: 400px;
+        }
+        
+        @keyframes slideIn {
+            from { right: -100%; }
+            to { right: 20px; }
+        }
+        
+        .notification.success {
+            background-color: var(--success-color);
+        }
+        
+        .notification.error {
+            background-color: var(--error-color);
+        }
+        
+        .notification.info {
+            background-color: var(--accent-color);
+        }
+        
+        /* نافذة التحكم الإداري */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 9998;
+            transition: right 0.4s ease;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .admin-panel.active {
+            right: 0;
+        }
+        
+        .admin-header {
+            background-color: var(--admin-color);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .close-admin {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        .admin-content {
+            padding: 2rem;
+            flex-grow: 1;
+        }
+        
+        /* نماذج لوحة التحكم */
+        .admin-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-section h4 {
+            color: var(--admin-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-secondary {
+            background-color: var(--admin-color);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--error-color);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        /* قائمة المنتجات في لوحة التحكم */
+        .products-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-item-info h5 {
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        .product-item-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        /* شاشة تسجيل الدخول */
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        
+        .login-box {
+            background-color: white;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .login-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .login-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-body {
+            padding: 2rem;
+        }
+        
+        .login-message {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            border: 1px solid #ffeaa7;
+            text-align: center;
+        }
+        
+        .login-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+        
+        .skip-main-btn {
+            width: 100%;
+            text-align: center;
+            padding: 0.8rem;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .skip-main-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .login-credentials {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+        }
+        
+        /* شاشة البدء البسيطة */
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+            flex-direction: column;
+            padding: 2rem;
+        }
+        
+        .start-box {
+            background-color: white;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .start-header {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 2.5rem 2rem;
+        }
+        
+        .start-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Scheherazade New', serif;
+        }
+        
+        .start-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .start-body {
+            padding: 2.5rem 2rem;
+        }
+        
+        .store-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .start-message {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .start-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .start-btn {
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .customer-start-btn {
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            color: white;
+        }
+        
+        .admin-start-btn {
+            background-color: white;
+            color: var(--secondary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .customer-start-btn:hover {
+            background: linear-gradient(to right, var(--accent-color), var(--secondary-color));
+        }
+        
+        .admin-start-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* التجاوبية */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .admin-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .admin-panel.active {
+                right: 0;
+            }
+            
+            .start-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.6rem;
+            }
+            
+            .start-header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .start-body {
+                padding: 1.5rem 1rem;
+            }
+        }
+        
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light-color);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- شاشة البدء -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-box">
+            <div class="start-header">
+                <h1>مرحباً في متجر Eva</h1>
+                <p>متجر العناية والمكياج العراقي</p>
+            </div>
+            
+            <div class="start-body">
+                <div class="store-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                
+                <div class="start-message">
+                    <p>اكتشفي أحدث منتجات العناية بالبشرة والمكياج</p>
+                    <p>بأسعار تنافسية وجودة مضمونة</p>
+                </div>
+                
+                <div class="start-buttons">
+                    <!-- زر الدخول كزبون (تخطي) -->
+                    <button class="start-btn customer-start-btn" id="skipToStoreBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        تصفح المتجر كزبون
+                    </button>
+                    
+                    <!-- زر الدخول كإدارة -->
+                    <button class="start-btn admin-start-btn" id="goToAdminBtn">
+                        <i class="fas fa-user-cog"></i>
+                        دخول الإدارة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر الإدارة -->
+    <div class="admin-toggle" id="adminToggle">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <!-- الموقع الرئيسي -->
+    <div class="main-content" id="mainContent" style="display: none;">
+        <!-- الهيدر -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-spa"></i>
+                <div class="logo-text">
+                    <h1>Eva</h1>
+                    <p>متجر العناية والمكياج العراقي</p>
+                </div>
+            </div>
+            <a href="https://www.instagram.com/eva33m.m?igsh=MXJzYXN0MDF2bGg4cg%3D%3D&utm_source=qr" target="_blank" class="instagram-link">
+                <i class="fab fa-instagram"></i>
+                طلب عبر إنستجرام
+            </a>
+        </header>
+
+        <!-- الهيرو -->
+        <section class="hero">
+            <h2>جمالك يبدأ من عنايتك</h2>
+            <p>اكتشفي أحدث منتجات العناية بالبشرة والمكياج من أرقى الماركات العالمية، خصصناها لكِ بأسعار تنافسية وجودة مضمونة</p>
+            <div class="hero-badge">
+                <i class="fas fa-shipping-fast"></i>
+                توصيل لجميع محافظات العراق
+            </div>
+        </section>
+
+        <!-- المنتجات -->
+        <section class="products-section">
+            <h2 class="section-title">منتجاتنا المميزة</h2>
+            <div class="products-grid" id="productsContainer"></div>
+        </section>
+
+        <!-- الفوتر -->
+        <footer>
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-spa"></i>
+                    <div class="logo-text">
+                        <h1>Eva</h1>
+                        <p>متجر العناية والمكياج العراقي</p>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-user"></i>
+                        <span>شمس الزيدي</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>alzydyshms982@gmail.com</span>
+                    </div>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/eva33m.m?igsh=MXJzYXN0MDF2bGg4cg%3D%3D&utm_source=qr" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:alzydyshms982@gmail.com">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+                
+                <p class="copyright">جميع الحقوق محفوظة &copy; <span id="currentYear"></span> | Eva - متجر العناية والمكياج العراقي</p>
+                <p class="copyright">لطلب المنتجات، اضغطي على زر "اطلب الآن" وسيتم توجيهك إلى صفحتنا على إنستجرام لإتمام الطلب</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h3><i class="fas fa-tools"></i> لوحة تحكم Eva</h3>
+            <button class="close-admin" id="closeAdmin">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="admin-content">
+            <div class="admin-section">
+                <h4><i class="fas fa-plus-circle"></i> إضافة منتج جديد</h4>
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label>اسم المنتج</label>
+                        <input type="text" class="form-control" id="productName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>وصف المنتج</label>
+                        <textarea class="form-control" id="productDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>سعر المنتج (دينار عراقي)</label>
+                        <input type="text" class="form-control" id="productPrice" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>السعر الأصلي (للتخفيضات - اختياري)</label>
+                        <input type="text" class="form-control" id="productOriginalPrice">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>رابط صورة المنتج</label>
+                        <input type="text" class="form-control" id="productImage" placeholder="ضع رابط الصورة من الإنترنت" required>
+                        <small style="color: #666;">مثال: https://example.com/image.jpg</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>فئة المنتج</label>
+                        <select class="form-control" id="productCategory" required>
+                            <option value="العناية بالبشرة">العناية بالبشرة</option>
+                            <option value="مكياج">مكياج</option>
+                            <option value="عطور">عطور</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-save"></i> حفظ المنتج
+                    </button>
+                </form>
+            </div>
+            
+            <div class="admin-section">
+                <h4><i class="fas fa-edit"></i> إدارة المنتجات</h4>
+                <div class="products-list" id="adminProductsList"></div>
+            </div>
+            
+            <div class="admin-section">
+                <h4><i class="fas fa-user-cog"></i> معلومات الحساب</h4>
+                <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                    <p><strong>البريد الإلكتروني:</strong> alzydyshms982@gmail.com</p>
+                    <p><strong>عدد المنتجات:</strong> <span id="productsCount">0</span> منتج</p>
+                    <p><strong>آخر تحديث:</strong> <span id="lastUpdate">-</span></p>
+                </div>
+                
+                <button class="btn btn-secondary" id="logoutAdmin" style="margin-top: 1rem;">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تسجيل دخول الإدارة -->
+    <div class="login-screen" id="loginScreen" style="display: none;">
+        <div class="login-box">
+            <div class="login-header">
+                <h2>تسجيل دخول الإدارة</h2>
+                <p>لوحة تحكم متجر Eva</p>
+            </div>
+            
+            <div class="login-body">
+                <div class="login-message">
+                    <i class="fas fa-lock"></i>
+                    <strong>منطقة إدارية محمية</strong>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    
+                    <div class="login-buttons">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                        </button>
+                        
+                        <button type="button" class="skip-main-btn" id="backToStartBtn">
+                            <i class="fas fa-arrow-right"></i> العودة للبداية
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">تمت العملية بنجاح</span>
+    </div>
+
+    <script>
+        // ==================== بيانات التطبيق ====================
+        const ADMIN_EMAIL = "alzydyshms982@gmail.com";
+        const ADMIN_PASSWORD = "313sunshine313";
+        const INSTAGRAM_URL = "https://www.instagram.com/eva33m.m?igsh=MXJzYXN0MDF2bGg4cg%3D%3D&utm_source=qr";
+        
+        let products = JSON.parse(localStorage.getItem('eva_products')) || [
+            {
+                id: 1,
+                name: "سيروم فيتامين C",
+                description: "سيروم يحتوي على فيتامين C النقي بنسبة 20% لتفتيح البشرة ومكافحة علامات التقدم بالسن",
+                price: "45,000 دينار",
+                originalPrice: "55,000 دينار",
+                image: "https://images.unsplash.com/photo-1556228578-9c360e1d458c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                category: "العناية بالبشرة"
+            },
+            {
+                id: 2,
+                name: "كريم مرطب نهاري",
+                description: "كريم مرطب خفيف للاستخدام النهاري مع حماية من الشمس SPF 30، يناسب جميع أنواع البشرة",
+                price: "38,000 دينار",
+                originalPrice: "42,000 دينار",
+                image: "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                category: "العناية بالبشرة"
+            },
+            {
+                id: 3,
+                name: "أحمر شفاه سائل",
+                description: "أحمر شفاه سائل طويل الأمد بملمس كريمي، متوفر بعدة ألوان تناسب جميع المناسبات",
